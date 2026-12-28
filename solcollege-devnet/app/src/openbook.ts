@@ -162,7 +162,7 @@ function parseBookSide(book: any, isBid: boolean, cfg: ClusterConfig): BookLevel
     // key: u128 (7..23) -> upper 64 bits (bytes 15..23 LE) = priceData,
     // owner: Pubkey (23..55), quantity: i64 (55..63)
     const rawPriceU64 = dv.getBigUint64(15, true);
-    const priceLots = Number(isBid ? (~rawPriceU64 & 0xffffffffffffffffn) : rawPriceU64);
+    const priceLots = Number(rawPriceU64);
     const qty = Number(dv.getBigInt64(55, true));
     if (qty <= 0 || priceLots <= 0 || priceLots > 1e12) continue;
     const prev = byPrice.get(priceLots) || { sizeLots: 0, orders: 0 };
@@ -258,7 +258,7 @@ export async function fetchUserState(conn: Connection, cfg: ClusterConfig, owner
       const idBig = BigInt(o.id.toString());
       const side: "bid" | "ask" = o.sideAndTree === 0 || o.sideAndTree === 2 ? "bid" : "ask";
       const rawPrice = idBig >> 64n;
-      const priceLots = Number(side === "bid" ? (~rawPrice & 0xffffffffffffffffn) : rawPrice);
+      const priceLots = Number(rawPrice);
       orders.push({
         orderId: o.id.toString(),
         clientOrderId: o.clientId.toString(),
