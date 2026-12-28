@@ -5,6 +5,9 @@ use anchor_lang::prelude::{
     *,
 };
 
+#[cfg(feature = "solcollege-devnet")]
+declare_id!("6mZKXoSduGMqa48revriqPvsjQ4o7etvUFbZz2YQJWnE");
+#[cfg(not(feature = "solcollege-devnet"))]
 declare_id!("opnb2LAfJYbRMAHHvqjCwQxanZn7ReEHp1k81EohpZb");
 
 #[macro_use]

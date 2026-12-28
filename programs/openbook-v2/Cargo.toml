@@ -20,6 +20,7 @@ test-bpf = ["client"]
 client = ["solana-sdk", "no-entrypoint"]
 # Enables GPL-licensed parts of the code. See LICENSE file.
 enable-gpl = []
+solcollege-devnet = []
 
 
 [dependencies]

@@ -8,3 +8,5 @@ test-ledger
 dist
 .vscode
 dist
+solcollege-devnet/node_modules/
+solcollege-devnet/app/dist/
